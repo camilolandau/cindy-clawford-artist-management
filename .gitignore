@@ -1,0 +1,36 @@
+# Credentials — NEVER commit
+workspace/02_REFERENCE/credentials.md
+
+# Runtime state
+workspace/state/
+
+# Large media files
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.flac
+*.aif
+*.aiff
+
+# Skills with secrets
+workspace/skills/*/.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Environment files
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code
+.claude/
