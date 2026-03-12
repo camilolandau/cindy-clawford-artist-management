@@ -5,10 +5,7 @@ Step-by-step setup for the Cindy Clawford AI artist manager. Use this if `setup.
 ## Model Strategy
 
 - **Claude Sonnet 4** — Default for conversations and reasoning (WhatsApp chats, complex tasks)
-- **Claude Haiku 4.5** — Cheaper option for simpler conversation tasks
-- **Gemini 2.5 Flash** — Free tier for heartbeat checks, routine file reads, background tasks
-
-This keeps costs low while giving Cindy the reasoning ability she needs for real conversations.
+- **Claude Haiku 4.5** — Cheaper option for simpler tasks and background work
 
 ---
 
@@ -29,7 +26,6 @@ OpenClaw's onboard wizard creates default template files. The overlay script rep
 - Node.js 22+
 - Git
 - Anthropic API key (https://console.anthropic.com/settings/keys)
-- Gemini API key — optional (https://aistudio.google.com/apikey)
 
 ## Step 1: Install System Dependencies
 
@@ -80,7 +76,7 @@ This creates `~/.openclaw/` with:
 
 ## Step 4: Set Up API Keys
 
-Edit auth-profiles.json to include both Anthropic and Google keys:
+Edit auth-profiles.json to add your Anthropic key:
 
 ```bash
 nano ~/.openclaw/agents/main/agent/auth-profiles.json
@@ -95,21 +91,12 @@ It should look like:
       "type": "api_key",
       "provider": "anthropic",
       "key": "sk-ant-YOUR_ANTHROPIC_API_KEY"
-    },
-    "google:default": {
-      "type": "api_key",
-      "provider": "google",
-      "key": "YOUR_GEMINI_API_KEY"
     }
   }
 }
 ```
 
-**Where to get keys:**
-| Key | URL | Cost |
-|-----|-----|------|
-| Anthropic API | https://console.anthropic.com/settings/keys | Pay-per-use (~$3/M input, ~$15/M output for Sonnet) |
-| Gemini API | https://aistudio.google.com/apikey | Free tier |
+Get your key at: https://console.anthropic.com/settings/keys
 
 ## Step 5: Clone This Repo
 
@@ -174,11 +161,10 @@ Cindy will introduce herself and start the onboarding process — asking you abo
 
 **To keep costs under ~$30-50/mo:**
 - Use **Haiku 4.5** instead of Sonnet for most conversations (~4x cheaper)
-- Use **Gemini Flash** (free) for heartbeats by configuring heartbeat-specific model in cron jobs
 - Keep conversations concise — the agent files already instruct Cindy to be brief
 - Set `summarize_message_threshold` low (e.g., 10-15) to compress context earlier
 
-**Cheapest viable setup:** Haiku 4.5 for conversations + Gemini Flash for heartbeats ~ **$10-20/mo**
+**Cheapest viable setup:** Haiku 4.5 for everything ~ **$10-20/mo**
 
 ---
 
@@ -239,7 +225,7 @@ Verify models.json has the right providers:
 ```bash
 cat ~/.openclaw/agents/main/agent/models.json | python3 -m json.tool | head -30
 ```
-Should show `anthropic` and `gemini` providers.
+Should show the `anthropic` provider.
 
 ### WhatsApp disconnected
 Sessions can expire. Run `openclaw onboard` to re-scan QR code.

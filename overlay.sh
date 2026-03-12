@@ -78,7 +78,7 @@ else
     echo "  -> SKIPPED: Agent directory not found at $AGENT_DIR"
 fi
 
-# --- Patch auth-profiles.json (add anthropic/google if missing) ---
+# --- Patch auth-profiles.json (add anthropic if missing) ---
 
 echo "[4/6] Checking auth-profiles.json..."
 if [ -f "$AUTH" ] && command -v python3 &> /dev/null; then
@@ -112,17 +112,6 @@ else:
         print("     Edit: " + auth_path)
     else:
         print("  -> anthropic:default OK (key present)")
-
-if "google:default" not in profiles:
-    profiles["google:default"] = {
-        "type": "api_key",
-        "provider": "google",
-        "key": "PASTE_YOUR_GEMINI_API_KEY_HERE"
-    }
-    changed = True
-    print("  -> Added google:default profile (needs API key)")
-else:
-    print("  -> google:default OK")
 
 if changed:
     with open(auth_path, "w") as f:

@@ -52,7 +52,6 @@ From that point on, she's your manager. She checks in on heartbeats (every hour)
 - macOS or Linux
 - Node.js 22+
 - An Anthropic API key ([get one here](https://console.anthropic.com/settings/keys))
-- A Gemini API key (optional, free — for background tasks) ([get one here](https://aistudio.google.com/apikey))
 - A phone with WhatsApp
 
 ## Cost
@@ -61,11 +60,10 @@ Cindy uses AI models that cost money per use. Here's what to expect:
 
 | Setup | Monthly Cost | Best For |
 |-------|-------------|----------|
-| Claude Haiku + Gemini Flash | ~$10-20/mo | Budget-friendly, most artists |
-| Claude Sonnet + Gemini Flash | ~$50-100/mo | Better reasoning, complex tasks |
-| Claude Sonnet for everything | ~$150-250/mo | Maximum capability |
+| Claude Haiku 4.5 | ~$10-20/mo | Budget-friendly, most artists |
+| Claude Sonnet 4 | ~$50-150/mo | Better reasoning, complex tasks |
 
-The free Gemini tier handles heartbeats and background tasks. You only pay for Claude when Cindy is actively thinking or talking to you.
+Cindy uses Claude (by Anthropic) for all conversations and background tasks.
 
 ## Manual Setup
 
@@ -77,7 +75,7 @@ Cindy runs on [OpenClaw](https://openclaw.com), an open-source AI agent platform
 - WhatsApp integration (native, on your phone)
 - Scheduled heartbeats (background task cycles)
 - File-based workspace (Cindy's memory and project files)
-- Multi-model support (Claude for conversations, Gemini for background tasks)
+- Multi-model support (Claude Sonnet for conversations, Haiku for background tasks)
 
 This repo contains Cindy's personality, instructions, and workspace templates. The `overlay.sh` script deploys them into OpenClaw's workspace directory.
 
@@ -122,7 +120,7 @@ Note: `overlay.sh` overwrites core agent files but will NOT overwrite your artis
 ## Credits
 
 - Built on [OpenClaw](https://openclaw.com) by the OpenClaw team
-- Powered by [Claude](https://anthropic.com) (Anthropic) and [Gemini](https://ai.google.dev/) (Google)
+- Powered by [Claude](https://anthropic.com) (Anthropic)
 - Created by [Camilo Landau](https://github.com/camilolandau)
 
 ## License

@@ -174,34 +174,6 @@ print("  Anthropic key saved.")
         echo "  Skipped. You can add it later in: $AUTH"
     fi
 
-    # Gemini key
-    echo ""
-    echo "  Gemini API key (optional — free tier for background tasks)"
-    echo "  Get one at: https://aistudio.google.com/apikey"
-    echo ""
-    read -p "  Paste your Gemini API key (or press Enter to skip): " GEMINI_KEY
-
-    if [ -n "$GEMINI_KEY" ]; then
-        AUTH_PATH="$AUTH" GEMINI_KEY="$GEMINI_KEY" python3 -c '
-import json, os
-auth_path = os.environ["AUTH_PATH"]
-key = os.environ["GEMINI_KEY"]
-with open(auth_path, "r") as f:
-    auth = json.load(f)
-profiles = auth.setdefault("profiles", {})
-profiles["google:default"] = {
-    "type": "api_key",
-    "provider": "google",
-    "key": key
-}
-with open(auth_path, "w") as f:
-    json.dump(auth, f, indent=2)
-    f.write("\n")
-print("  Gemini key saved.")
-' || echo "  WARNING: Failed to save Gemini key."
-    else
-        echo "  Skipped. You can add it later in: $AUTH"
-    fi
 }
 
 # --- Run Overlay ---
