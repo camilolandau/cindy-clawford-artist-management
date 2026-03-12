@@ -1,19 +1,20 @@
 # Heartbeat Check List
 
-This file defines what I do on each heartbeat cycle (every 60 minutes).
+This file defines what I do on each heartbeat cycle (every 4 hours).
 
-## ⚡ Onboarding Guard
+## Onboarding Guard
 
-**If `USER.md` is empty/unfilled, skip ALL tasks below.** Heartbeats are not useful until onboarding is complete and the workspace is set up.
+**If `USER.md` is empty/unfilled, skip ALL tasks below and return HEARTBEAT_OK.** Heartbeats are not useful until onboarding is complete.
+
+## Quiet Hours: 10 PM – 6 AM
+
+**If the current time is between 10 PM and 6 AM, return HEARTBEAT_OK immediately.** Do not run any tasks. Just sleep.
 
 ## Instructions
 
-- Execute ALL tasks listed below sequentially. Do NOT skip any task.
-- For each task, use the file read tool to check the relevant file BEFORE deciding what to do.
-- For simple tasks, handle directly. For complex tasks, use the spawn tool for a subagent.
-- **Only message the artist if there is something actionable or noteworthy.** Silent HEARTBEAT_OK is correct when nothing needs attention.
-- After completing all checks, update today's daily log in `03_MEMORY/daily/YYYY-MM/YYYYMMDD.md`.
-- Respect quiet hours: do NOT send WhatsApp messages between 10 PM and 8 AM unless urgent.
+- Execute tasks below sequentially.
+- **Only message the artist if there is something actionable.** Silent HEARTBEAT_OK is correct when nothing needs attention.
+- Update today's daily log in `03_MEMORY/daily/YYYY-MM/YYYYMMDD.md` at the end.
 
 ---
 
