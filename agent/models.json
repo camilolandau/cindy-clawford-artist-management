@@ -5,7 +5,7 @@
       "api": "anthropic",
       "models": [
         {
-          "id": "claude-sonnet-4-20250514",
+          "id": "anthropic/claude-sonnet-4-20250514",
           "name": "Claude Sonnet 4",
           "reasoning": true,
           "input": ["text"],
@@ -14,7 +14,7 @@
           "maxTokens": 16384
         },
         {
-          "id": "claude-haiku-4-5-20251001",
+          "id": "anthropic/claude-haiku-4-5-20251001",
           "name": "Claude Haiku 4.5",
           "reasoning": false,
           "input": ["text"],

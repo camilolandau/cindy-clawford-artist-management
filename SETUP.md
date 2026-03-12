@@ -133,7 +133,7 @@ Edit openclaw.json to set Claude as the default model:
 nano ~/.openclaw/openclaw.json
 ```
 
-Find the `agents.defaults.model` field and set it to `claude-sonnet-4-20250514`.
+Find the `agents.defaults.model` field and set it to `anthropic/claude-sonnet-4-20250514`.
 
 Verify:
 ```bash
